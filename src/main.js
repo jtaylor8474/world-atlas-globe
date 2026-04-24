@@ -1,6 +1,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createIcons, Pause, Play, RotateCcw } from "lucide";
+import earthMapUrl from "./assets/textures/earth_atmos_2048.jpg";
+import earthNormalUrl from "./assets/textures/earth_normal_2048.jpg";
+import earthSpecularUrl from "./assets/textures/earth_specular_2048.jpg";
+import earthCloudsUrl from "./assets/textures/earth_clouds_1024.png";
 
 createIcons({ icons: { Pause, Play, RotateCcw } });
 
@@ -92,12 +96,11 @@ const globeGroup = new THREE.Group();
 scene.add(globeGroup);
 
 const textureLoader = new THREE.TextureLoader();
-const assetPath = (path) => `${import.meta.env.BASE_URL}${path}`;
 
-const earthTexture = textureLoader.load(assetPath("textures/earth_atmos_2048.jpg"));
+const earthTexture = textureLoader.load(earthMapUrl);
 earthTexture.colorSpace = THREE.SRGBColorSpace;
-const bumpTexture = textureLoader.load(assetPath("textures/earth_normal_2048.jpg"));
-const specTexture = textureLoader.load(assetPath("textures/earth_specular_2048.jpg"));
+const bumpTexture = textureLoader.load(earthNormalUrl);
+const specTexture = textureLoader.load(earthSpecularUrl);
 
 const earth = new THREE.Mesh(
   new THREE.SphereGeometry(2, 96, 96),
@@ -123,7 +126,7 @@ const atmosphere = new THREE.Mesh(
 );
 globeGroup.add(atmosphere);
 
-const cloudTexture = textureLoader.load(assetPath("textures/earth_clouds_1024.png"));
+const cloudTexture = textureLoader.load(earthCloudsUrl);
 cloudTexture.colorSpace = THREE.SRGBColorSpace;
 const clouds = new THREE.Mesh(
   new THREE.SphereGeometry(2.025, 96, 96),
