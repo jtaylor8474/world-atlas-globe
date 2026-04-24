@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@vitejs/plugin-basic-ssl": "latest",
+    "lucide": "latest",
+    "three": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "playwright": "latest",
+    "pngjs": "^7.0.0"
+  }
+}
